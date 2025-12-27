@@ -99,13 +99,13 @@ namespace AltoFramework.Editor
             new MultiColumnHeaderState.Column() { headerContent = new GUIContent("Info"),       width = 15 },
         };
 
-        public AltoResourceTreeView(TreeViewState state)
+        public AltoResourceTreeView(TreeViewState<int> state)
             : this(state, new MultiColumnHeader(new MultiColumnHeaderState(headerColumns)))
         {
         }
 
-        AltoResourceTreeView(TreeViewState state, MultiColumnHeader header)
-            : base(state, header)
+        AltoResourceTreeView(TreeViewState<int> state, MultiColumnHeader header)
+            : base(state as TreeViewState, header)
         {
             rowHeight = 20;
             showAlternatingRowBackgrounds = true;
